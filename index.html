@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Christmas Post Office 💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --green: #173d30;
+  --dark-green: #102d23;
+  --red: #a52d35;
+  --cream: #f8efd9;
+  --gold: #d6b66d;
+  --ink: #3d3024;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, #ffffff12 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, #ffffff12 1px, transparent 2px),
+    linear-gradient(135deg, var(--dark-green), var(--green));
+  background-size: 55px 55px, 70px 70px, auto;
+  color: var(--cream);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -15px;
+  color: white;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff9, transparent),
+    radial-gradient(2px 2px at 70% 20%, #fff9, transparent),
+    radial-gradient(2px 2px at 40% 80%, #fff9, transparent),
+    radial-gradient(2px 2px at 90% 60%, #fff9, transparent);
+  background-size: 220px 220px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 650px);
+  margin: auto;
+  padding: 45px 0 60px;
+}
+
+.top-label {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(45px, 9vw, 75px);
+  color: var(--gold);
+  font-weight: normal;
+  margin: 15px 0 5px;
+  text-shadow: 0 3px 15px #0005;
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--cream);
+}
+
+.divider {
+  color: var(--gold);
+  margin: 25px 0;
+  letter-spacing: 8px;
+}
+
+.intro {
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 20px auto;
+  color: #f8efd9dd;
+}
+
+.envelope {
+  font-size: 75px;
+  margin: 25px 0;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.paper {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 30px 25px;
+  border: 3px double var(--gold);
+  border-radius: 5px;
+  box-shadow: 0 15px 35px #0005;
+}
+
+.paper h2 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--red);
+  font-size: 38px;
+  font-weight: normal;
+  margin: 0 0 15px;
+}
+
+input {
+  width: 100%;
+  max-width: 350px;
+  padding: 15px;
+  margin: 12px auto;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: #fffaf0;
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 2px;
+  outline: none;
+}
+
+input:focus {
+  border: 2px solid var(--red);
+}
+
+button {
+  display: inline-block;
+  padding: 13px 25px;
+  margin: 8px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  background: #7f2028;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: var(--green);
+  border: 1px solid var(--gold);
+}
+
+.secondary:hover {
+  background: var(--dark-green);
+}
+
+#error {
+  color: #a52d35;
+  font-size: 13px;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+#letterSection {
+  display: none;
+  margin-top: 30px;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-text {
+  white-space: pre-line;
+  font-family: 'Playfair Display', serif;
+  line-height: 2;
+  font-size: 15px;
+  margin: 20px 0;
+}
+
+.signature {
+  color: var(--red);
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+.note {
+  margin-top: 45px;
+  padding: 25px;
+  border-top: 1px solid #d6b66d88;
+  border-bottom: 1px solid #d6b66d88;
+  line-height: 2;
+  font-size: 13px;
+  color: #f8efd9dd;
+}
+
+.note h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.music-button {
+  position: fixed;
+  z-index: 10;
+  right: 15px;
+  top: 15px;
+  background: var(--red);
+  border: 1px solid var(--gold);
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.footer {
+  margin-top: 35px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .container { padding-top: 65px; }
+  .paper { padding: 25px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
+  ♫ Music: OFF
+</button>
+
+<audio id="music" loop>
+  <source src="christmas-music.mp3" type="audio/mpeg">
+</audio>
+
+<main class="container">
+
+  <div class="top-label">A little place full of Christmas magic</div>
+
+  <h1>The Little Christmas Post Office</h1>
+
+  <div class="subtitle">13 letters for 13 very special people ♡</div>
+
+  <div class="divider">✦ ❄ ✦</div>
+
+  <p class="intro">
+    Somewhere between the laughter, the chaos, the late-night
+    conversations and all the little memories, you became
+    a part of my year.
+    <br><br>
+    So this Christmas, I have a little letter waiting for you.
+    Enter your secret code to open it. 💌
+  </p>
+
+  <div class="envelope">💌</div>
+
+  <section class="paper">
+    <h2>A Letter For You</h2>
+
+    <p style="font-size:13px;">
+      Your little Christmas letter is waiting...
+    </p>
+
+    <input
+      type="text"
+      id="code"
+      placeholder="ENTER YOUR SECRET CODE"
+      autocomplete="off"
+      maxlength="30"
+    >
+
+    <br>
+
+    <button onclick="openLetter()">OPEN MY LETTER ♡</button>
+
+    <p id="error" aria-live="polite"></p>
+  </section>
+
+  <section id="letterSection" class="paper" aria-live="polite">
+
+    <h2 id="letterTitle"></h2>
+
+    <div class="divider">✦ ❄ ✦</div>
+
+    <div id="letterMessage" class="letter-text"></div>
+
+    <div class="signature">
+      With love, ♡
+    </div>
+
+    <button class="secondary" onclick="closeLetter()">
+      CLOSE LETTER
+    </button>
+
+  </section>
+
+  <section class="note">
+    <h3>A LITTLE CHRISTMAS NOTE</h3>
+
+    Thirteen different people, thirteen different stories,
+    <br>
+    Some brought laughter, some brought comfort, some brought chaos.
+    <br>
+    But each of you became a little part of my year,
+    <br>
+    And I'm grateful our paths crossed, even through a screen.
+
+    <br><br>
+
+    Merry Christmas, everyone.
+    Thank you for being part of my little world. ♡
+  </section>
+
+  <div class="footer">
+    MADE WITH LOVE & A LITTLE CHRISTMAS MAGIC ✧
+  </div>
+
+</main>
+
+<script>
+
+// ALL 13 CHRISTMAS LETTERS
+
+const letters = {
+
+  "NAKIYA01": {
+    name: "Thiwein the Nakiya",
+    message: `A professional teaser, a champion of rage,
+You somehow manage to annoy me every day.
+But thanks for listening to every story I share,
+I'm glad I found a friend with whom I can be completely me.
+Merry Christmas, you ridiculous human! ♡`
+  },
+
+  "BROTHER02": {
+    name: "Gay Bro Damsara",
+    message: `You call me short and start another fight,
+Yet somehow you're the one who makes things right.
+Thank you for being there when days weren't so bright,
+Merry Christmas to my favourite bro, you absolute delight! 🎄`
+  },
+
+  "AUNTY03": {
+    name: "Aunty",
+    message: `Some people feel like home, even from far away,
+And you're one of those people who brighten up my day.
+Thank you for every story, every laugh and every care,
+I'm so glad this year brought me someone like you to share.
+Merry Christmas, my favourite aunty! ♡`
+  },
+
+  "AKKI04": {
+    name: "Hadi Akki",
+    message: `From little gossip sessions to advice along the way,
+You're the one who scolds me but never walks away.
+Through every laugh and every little tea,
+I'm so lucky to have an akki like you in my life.
+Merry Christmas, my favourite gossip partner! 💗`
+  },
+
+  "GRANNY05": {
+    name: "Areeha the Single Granny",
+    message: `A single granny with a narcissistic flair,
+A gorgeous little queen who knows she's rare.
+Keep being iconic, keep stealing the show,
+May Christmas bring you everything you deserve and more!
+Merry Christmas, granny! 💅`
+  },
+
+  "LISTENER06": {
+    name: "Akash",
+    message: `Not every friendship needs a thousand words,
+Sometimes it's enough to know someone will listen.
+Thank you for answering whenever I need to talk,
+And for making difficult days a little easier to walk.
+Merry Christmas, and never stop being you! ♡`
+  },
+
+  "MONKEY07": {
+    name: "Vansh the Monkey",
+    message: `A little monkey with a talent for annoying,
+Calling me short like it's your favourite hobby.
+We argue, we tease, and we never quite agree,
+But I'm glad this little monkey became a friend to me.
+Merry Christmas, you troublesome creature! 🐒`
+  },
+
+  "MOONLIGHT08": {
+    name: "Vinuka",
+    message: `Two little hearts with stories of their own,
+Finding comfort in conversations through a screen.
+Thank you for listening and helping me understand,
+And for sharing little updates along the way.
+May Christmas bring you the happiness you deserve. ♡`
+  },
+
+  "AMASHA09": {
+    name: "Amasha Akki",
+    message: `Funny how someone can feel so near,
+Even when you've never met them face to face.
+Thank you for sharing the little things you love,
+And for making this short friendship something special.
+Merry Christmas, akki! ❄️`
+  },
+
+  "CHIKU10": {
+    name: "Chiku",
+    message: `A little wild, a little crazy,
+But never boring, never ordinary.
+May your Christmas be filled with laughter and cheer,
+And may a wonderful new boyfriend appear!
+Merry Christmas, you chaotic legend! 😭`
+  },
+
+  "SWEET11": {
+    name: "Pradishani",
+    message: `A heart so sweet, a soul so kind,
+One of those rare friends I'm lucky to find.
+Thank you for sharing my interests and matching my vibe,
+And for putting up with my annoying side.
+Merry Christmas, my sweetest little menace! ♡`
+  },
+
+  "MUSTACHE12": {
+    name: "Gay Unc",
+    message: `My favourite unc with a mustache so grand,
+A professional yap-listener, always close at hand.
+The hostel took you away, but you're still missed a lot,
+And no amount of mustache jokes will change that!
+Merry Christmas, my sweetest unc! 🎄`
+  },
+
+  "SLOW13": {
+    name: "Gimhan",
+    message: `Your replies might arrive a decade late,
+But somehow you still respond, so I guess I'll wait.
+You tease me endlessly and call me names,
+But our little conversations are never quite the same.
+Merry Christmas, you slow-reply legend! ♡`
+  }
+
+};
+
+
+// OPEN A LETTER
+
+function openLetter() {
+
+  const code = document
+    .getElementById("code")
+    .value
+    .trim()
+    .toUpperCase();
+
+  const friend = letters[code];
+
+  const error = document.getElementById("error");
+  const section = document.getElementById("letterSection");
+
+  if (!friend) {
+    section.style.display = "none";
+    error.textContent = "Oops! That code doesn't exist. Check it and try again. ♡";
+    return;
+  }
+
+  error.textContent = "";
+
+  document.getElementById("letterTitle").textContent =
+    "Dear " + friend.name + ",";
+
+  document.getElementById("letterMessage").textContent =
+    friend.message;
+
+  section.style.display = "block";
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+
+// CLOSE A LETTER
+
+function closeLetter() {
+
+  document.getElementById("letterSection").style.display = "none";
+
+  document.getElementById("code").value = "";
+
+  document.getElementById("error").textContent = "";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// MUSIC BUTTON
+
+function toggleMusic() {
+
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      button.textContent = "♫ Music: ON";
+    }).catch(() => {
+      button.textContent = "♫ Add music file";
+    });
+
+  } else {
+
+    music.pause();
+    button.textContent = "♫ Music: OFF";
+
+  }
+
+}
+
+
+// CREATE FALLING SNOW
+
+for (let i = 0; i < 35; i++) {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+  snow.style.opacity = Math.random() * 0.7 + 0.3;
+  snow.style.animationDuration = (Math.random() * 10 + 8) + "s";
+  snow.style.animationDelay = Math.random() * -15 + "s";
+
+  document.body.appendChild(snow);
+
+}
+
+
+// ALLOW ENTER KEY TO OPEN LETTER
+
+document.getElementById("code").addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    openLetter();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
